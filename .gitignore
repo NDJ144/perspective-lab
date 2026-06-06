@@ -1,0 +1,17 @@
+# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+
+# OS / editor cruft
+.DS_Store
+*.pem
+Thumbs.db
+
+# logs
+npm-debug.log*
+*.log
+
+# local dev server / tooling caches
+.cache/
+.vscode/
+
+# env files
+.env*

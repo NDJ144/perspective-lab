@@ -1,0 +1,583 @@
+@import "tailwindcss";
+
+:root {
+  /* pure white presentation surface */
+  --paper: #ffffff;
+  --paper-2: #f8faff;
+  --paper-3: #f1f4fb;
+
+  /* glass cards */
+  --card: rgba(255, 255, 255, 0.74);
+  --card-strong: rgba(255, 255, 255, 0.9);
+  --card-border: rgba(39, 36, 48, 0.1);
+
+  /* high-contrast ink for white UI */
+  --ink: #16151c;
+  --ink-soft: #5d5b68;
+  --ink-faint: #9a96aa;
+
+  /* active accent (overridden per slide via inline style) */
+  --accent: #c19a4b;
+  --accent-soft: #e7d3a1;
+  --accent-glow: rgba(90, 134, 214, 0.18);
+  --accent-wash: rgba(222, 232, 255, 0.38);
+  --accent-line: rgba(90, 134, 214, 0.32);
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-paper-2: var(--paper-2);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-ink-faint: var(--ink-faint);
+  --font-display: var(--font-fraunces);
+  --font-sans: var(--font-inter);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.vertical-scroll,
+.section-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: var(--accent-soft) transparent;
+}
+
+.vertical-scroll::-webkit-scrollbar,
+.section-scroll::-webkit-scrollbar {
+  width: 8px;
+}
+
+.vertical-scroll::-webkit-scrollbar-thumb,
+.section-scroll::-webkit-scrollbar-thumb {
+  background: var(--accent-soft);
+  border-radius: 999px;
+}
+
+.vertical-scroll::-webkit-scrollbar-track,
+.section-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+::selection {
+  background: var(--accent-wash);
+  color: var(--ink);
+}
+
+/* ---- scrollable left text region ---- */
+.text-scroll {
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: thin;
+  scrollbar-color: var(--accent-soft) transparent;
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 0,
+    #000 16px,
+    #000 calc(100% - 22px),
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0,
+    #000 16px,
+    #000 calc(100% - 22px),
+    transparent 100%
+  );
+}
+
+.text-scroll::-webkit-scrollbar {
+  width: 8px;
+}
+
+.text-scroll::-webkit-scrollbar-thumb {
+  background: var(--accent-soft);
+  border-radius: 999px;
+}
+
+.text-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* ---- scripture popup scroll (no fade mask, so short verses stay crisp) ---- */
+.verse-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: var(--accent-soft) transparent;
+}
+
+.verse-scroll::-webkit-scrollbar {
+  width: 8px;
+}
+
+.verse-scroll::-webkit-scrollbar-thumb {
+  background: var(--accent-soft);
+  border-radius: 999px;
+}
+
+.verse-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* ---- accent-aware keyboard focus ring ---- */
+.focus-ring:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* ---- glass surfaces ---- */
+.glass {
+  background: var(--card);
+  border: 1px solid var(--card-border);
+  -webkit-backdrop-filter: blur(18px) saturate(1.1);
+  backdrop-filter: blur(18px) saturate(1.1);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 30px 80px -50px rgba(37, 34, 44, 0.35),
+    0 10px 30px -24px rgba(37, 34, 44, 0.2);
+}
+
+.glass-soft {
+  background: var(--card);
+  border: 1px solid var(--card-border);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+
+.glass-pill,
+.content-glass,
+.visual-panel,
+.floating-card,
+.teaching-lead,
+.teaching-card,
+.scripture-dock,
+.picture-stack,
+.picture-card {
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.88), rgba(248, 250, 255, 0.68));
+  border: 1px solid var(--accent-line);
+  -webkit-backdrop-filter: blur(18px) saturate(1.05);
+  backdrop-filter: blur(18px) saturate(1.05);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 24px 90px -56px rgba(37, 34, 44, 0.45);
+}
+
+.teaching-lead {
+  background:
+    radial-gradient(circle at 88% 18%, var(--accent-wash), transparent 34%),
+    linear-gradient(135deg, rgba(255, 255, 255, 0.94), rgba(250, 252, 255, 0.72));
+}
+
+.teaching-card {
+  background:
+    linear-gradient(90deg, rgba(255, 255, 255, 0.92), rgba(255, 255, 255, 0.68)),
+    radial-gradient(circle at 100% 0%, var(--accent-wash), transparent 42%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.96),
+    0 18px 55px -44px rgba(37, 34, 44, 0.42);
+}
+
+.teaching-step-number {
+  color: var(--accent);
+  background:
+    radial-gradient(circle at 35% 25%, rgba(255, 255, 255, 0.98), rgba(255, 255, 255, 0.55)),
+    var(--accent-wash);
+  border: 1px solid var(--accent-line);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.94),
+    0 14px 34px -24px var(--accent-glow);
+}
+
+.teaching-step-panel {
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.78), rgba(255, 255, 255, 0.46)),
+    radial-gradient(circle at 100% 0%, var(--accent-wash), transparent 44%);
+  border: 1px solid rgba(255, 255, 255, 0.76);
+  -webkit-backdrop-filter: blur(14px) saturate(1.03);
+  backdrop-filter: blur(14px) saturate(1.03);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 20px 58px -50px rgba(37, 34, 44, 0.55);
+}
+
+.teaching-step-panel::before {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  left: 0;
+  width: 3px;
+  background: linear-gradient(to bottom, transparent, var(--accent), transparent);
+  opacity: 0.72;
+}
+
+.teaching-card::after,
+.scripture-dock::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0), rgba(255, 255, 255, 0)),
+    repeating-linear-gradient(
+      90deg,
+      rgba(90, 86, 116, 0.035) 0,
+      rgba(90, 86, 116, 0.035) 1px,
+      transparent 1px,
+      transparent 18px
+    );
+  opacity: 0.5;
+  mask-image: linear-gradient(90deg, transparent, #000 24%, transparent 100%);
+}
+
+.scripture-dock {
+  background:
+    radial-gradient(circle at 12% 15%, var(--accent-glow), transparent 34%),
+    linear-gradient(145deg, rgba(255, 255, 255, 0.92), rgba(248, 250, 255, 0.74));
+}
+
+.picture-stack {
+  background:
+    radial-gradient(circle at 88% 12%, var(--accent-wash), transparent 34%),
+    linear-gradient(145deg, rgba(255, 255, 255, 0.9), rgba(248, 250, 255, 0.7));
+}
+
+.picture-card {
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.94), rgba(255, 255, 255, 0.66)),
+    radial-gradient(circle at 12% 50%, var(--accent-wash), transparent 38%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.96),
+    0 16px 46px -38px rgba(37, 34, 44, 0.45);
+}
+
+.flow-stage {
+  background: rgba(255, 255, 255, 0.82);
+  border-color: var(--accent-line);
+}
+
+/* ---- Pinterest reference stage ---- */
+.pinterest-frame {
+  background:
+    radial-gradient(circle at 50% 8%, rgba(255, 255, 255, 0.88), transparent 30%),
+    linear-gradient(135deg, #b8e7e2 0%, #9ed5cf 48%, #83b9b3 100%);
+  box-shadow: inset 0 0 70px rgba(255, 255, 255, 0.35);
+}
+
+.pinterest-stage {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.98), rgba(255, 255, 255, 0.94) 68%, rgba(247, 247, 244, 0.98)),
+    #ffffff;
+}
+
+.pinterest-blob {
+  position: absolute;
+  pointer-events: none;
+  z-index: 0;
+  background: rgba(171, 232, 231, 0.68);
+  filter: blur(0.2px);
+  animation: blobSway 9s ease-in-out infinite;
+}
+
+.pinterest-blob-left {
+  left: -8%;
+  top: 28%;
+  width: 46%;
+  height: 42%;
+  border-radius: 45% 55% 48% 52%;
+  transform: rotate(-10deg);
+}
+
+.pinterest-blob-right {
+  right: -12%;
+  top: 14%;
+  width: 40%;
+  height: 50%;
+  border-radius: 60% 40% 50% 50%;
+  opacity: 0.62;
+  animation-delay: -3.5s;
+}
+
+.pinterest-floor {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 18%;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, transparent, rgba(222, 220, 213, 0.4)),
+    repeating-linear-gradient(0deg, rgba(35, 42, 48, 0.045) 0, rgba(35, 42, 48, 0.045) 1px, transparent 1px, transparent 12px);
+  transform: perspective(500px) rotateX(62deg);
+  transform-origin: bottom;
+}
+
+.pinterest-arc {
+  position: absolute;
+  pointer-events: none;
+  border: 3px solid rgba(136, 215, 214, 0.42);
+  border-color: rgba(136, 215, 214, 0.42) transparent transparent transparent;
+  border-radius: 50%;
+  animation: arcDrift 8s ease-in-out infinite;
+}
+
+.pinterest-arc-top {
+  right: 18%;
+  top: 5%;
+  width: 22rem;
+  height: 12rem;
+}
+
+.pinterest-arc-mid {
+  left: 5%;
+  top: 37%;
+  width: 16rem;
+  height: 8rem;
+  animation-delay: -3s;
+}
+
+.pinterest-rail-icon {
+  display: grid;
+  width: 2.2rem;
+  height: 2.2rem;
+  place-items: center;
+  color: #5d6b72;
+  border-radius: 0.7rem;
+  background: rgba(255, 255, 255, 0.66);
+  box-shadow: 0 16px 40px -30px rgba(37, 34, 44, 0.65);
+  transition:
+    transform 240ms ease,
+    background 240ms ease,
+    color 240ms ease;
+}
+
+.pinterest-rail-icon.is-active {
+  color: #ffffff;
+  background: linear-gradient(160deg, #8a52ff, #7444f0);
+  transform: translateX(0.25rem);
+}
+
+.pinterest-layout {
+  grid-template-rows: auto;
+}
+
+.pinterest-copy-column {
+  max-width: 48rem;
+}
+
+.pinterest-art-column {
+  align-self: center;
+}
+
+.bible-hero {
+  isolation: isolate;
+}
+
+.bible-hero::before {
+  content: "";
+  position: absolute;
+  inset: 9% 4% 2% 22%;
+  z-index: 0;
+  border-radius: 2.5rem;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0.34));
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.68);
+}
+
+.bible-hero svg {
+  filter: drop-shadow(0 14px 18px rgba(37, 34, 44, 0.12));
+}
+
+.picture-stack {
+  position: relative;
+}
+
+@media (max-width: 1023px) {
+  .pinterest-stage {
+    border-radius: 1rem;
+  }
+
+  .pinterest-copy-column {
+    max-width: none;
+  }
+
+  .pinterest-blob-left {
+    width: 76%;
+    height: 28%;
+    top: 38%;
+  }
+
+  .pinterest-blob-right {
+    width: 62%;
+    height: 26%;
+  }
+}
+
+@keyframes blobSway {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(-10deg) scale(1);
+  }
+  50% {
+    transform: translate3d(2.4%, -2%, 0) rotate(-5deg) scale(1.04);
+  }
+}
+
+@keyframes arcDrift {
+  0%,
+  100% {
+    opacity: 0.32;
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    opacity: 0.62;
+    transform: translate3d(12px, -10px, 0);
+  }
+}
+
+.floating-card {
+  animation: cardFloat 7.5s ease-in-out infinite;
+}
+
+.wave-line {
+  animation: waveDrift 9s ease-in-out infinite;
+  transform-origin: 50% 50%;
+}
+
+.wave-line:nth-child(2n) {
+  animation-delay: -2.7s;
+}
+
+.wave-line:nth-child(3n) {
+  animation-delay: -5s;
+}
+
+/* ---- ambient keyframes ---- */
+@keyframes floatMote {
+  0% {
+    transform: translateY(10px) translateX(0) scale(0.9);
+    opacity: 0;
+  }
+  18% {
+    opacity: 1;
+  }
+  82% {
+    opacity: 0.65;
+  }
+  100% {
+    transform: translateY(-30px) translateX(8px) scale(1.18);
+    opacity: 0;
+  }
+}
+
+@keyframes beamDrift {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: translateX(-2%) rotate(-9deg);
+  }
+  50% {
+    opacity: 0.8;
+    transform: translateX(2%) rotate(-9deg);
+  }
+}
+
+@keyframes breathe {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.85;
+  }
+  50% {
+    transform: scale(1.06);
+    opacity: 1;
+  }
+}
+
+@keyframes spinSlow {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes drawIn {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes waveDrift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.44;
+  }
+  50% {
+    transform: translate3d(4px, -8px, 0) scale(1.035);
+    opacity: 0.72;
+  }
+}
+
+@keyframes cardFloat {
+  0%,
+  100% {
+    transform: translateY(0) rotate(var(--float-rotate, -2deg));
+  }
+  50% {
+    transform: translateY(-12px) rotate(var(--float-rotate, -2deg));
+  }
+}
+
+/* self-drawing SVG line art (used by visual scenes) */
+.draw path,
+.draw line,
+.draw polyline,
+.draw circle,
+.draw ellipse,
+.draw rect {
+  stroke-dasharray: var(--dash, 640);
+  stroke-dashoffset: var(--dash, 640);
+  animation: drawIn 1.15s ease forwards;
+}
+
+/* ---- accessibility: respect reduced motion ---- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .draw path,
+  .draw line,
+  .draw polyline,
+  .draw circle,
+  .draw ellipse,
+  .draw rect {
+    stroke-dashoffset: 0 !important;
+    animation: none !important;
+  }
+}

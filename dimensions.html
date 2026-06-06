@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Beyond Our World &mdash; Interactive Dimensions</title>
+  <meta
+    name="description"
+    content="A clean interactive visualization of 1D line, 2D plane, 3D space, 4D time, and 5D possibility with a subtle higher-perspective reflection."
+  />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="dimensions.css" />
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.184.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.184.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+
+<body>
+  <a class="skip-link" href="#dimension-copy">Skip to explanation</a>
+
+  <main class="dimension-page">
+    <section class="dimension-hero" aria-labelledby="page-title">
+      <div class="cosmic-field" aria-hidden="true"></div>
+
+      <header class="topbar">
+        <a class="topbar__brand" href="index.html">Perspective Lab</a>
+        <p class="topbar__note">Drag the world. Follow the light.</p>
+      </header>
+
+      <div
+        class="stage"
+        id="threeStage"
+        role="img"
+        aria-label="Interactive 3D scene showing line, plane, space, time, and branching possibility."
+      >
+        <div class="stage-caption" aria-hidden="true">
+          <span id="stageDimension">1D</span>
+          <strong id="stageHint">Only one direction exists.</strong>
+        </div>
+        <div class="stage__fallback" id="webglFallback">
+          <p>
+            This experience uses WebGL for the dimensional visualization. If the
+            scene does not load, the written guide still explains each dimension below.
+          </p>
+        </div>
+      </div>
+
+      <aside class="dimension-panel" id="dimension-copy" aria-live="polite">
+        <p class="panel-kicker" id="sceneKicker">Dimension 01</p>
+        <h1 class="panel-title" id="page-title">1D Line</h1>
+        <p class="panel-copy" id="sceneCopy">
+          A first dimension is a single direction. Something can move forward or
+          backward along a line, but there is no room to turn aside.
+        </p>
+        <p class="panel-lesson" id="sceneLesson">
+          A line teaches direction before it teaches depth.
+        </p>
+
+        <dl class="concept-grid" aria-label="Dimension explanation">
+          <div>
+            <dt>What changes</dt>
+            <dd id="sceneAdds">Direction appears.</dd>
+          </div>
+          <div>
+            <dt>You can see</dt>
+            <dd id="sceneSees">A point moving forward or backward.</dd>
+          </div>
+          <div>
+            <dt>Still limited by</dt>
+            <dd id="sceneLimit">No width, height, time, or branching outcomes.</dd>
+          </div>
+        </dl>
+
+        <div class="progress-dots" aria-label="Dimension steps">
+          <button class="progress-dot is-active" type="button" data-scene="0" aria-label="Show 1D line">1D</button>
+          <button class="progress-dot" type="button" data-scene="1" aria-label="Show 2D plane">2D</button>
+          <button class="progress-dot" type="button" data-scene="2" aria-label="Show 3D space">3D</button>
+          <button class="progress-dot" type="button" data-scene="3" aria-label="Show 4D time">4D</button>
+          <button class="progress-dot" type="button" data-scene="4" aria-label="Show 5D possibility">5D</button>
+        </div>
+
+        <div class="time-control" id="timeControl" hidden>
+          <label for="timeRange">Move through time</label>
+          <input id="timeRange" type="range" min="0" max="100" value="50" />
+          <div class="time-scale" aria-hidden="true">
+            <span>Past</span>
+            <span>Now</span>
+            <span>Future</span>
+          </div>
+        </div>
+
+        <div class="branch-control" id="branchControl" hidden aria-label="Choose a possible universe">
+          <button type="button" class="branch-chip is-active" data-branch="0">
+            <span class="branch-dot branch-dot--a" aria-hidden="true"></span>Universe A
+          </button>
+          <button type="button" class="branch-chip" data-branch="1">
+            <span class="branch-dot branch-dot--b" aria-hidden="true"></span>Universe B
+          </button>
+          <button type="button" class="branch-chip" data-branch="2">
+            <span class="branch-dot branch-dot--c" aria-hidden="true"></span>Universe C
+          </button>
+          <button type="button" class="branch-chip" data-branch="3">
+            <span class="branch-dot branch-dot--d" aria-hidden="true"></span>Universe D
+          </button>
+        </div>
+
+        <div class="panel-actions">
+          <button class="ghost-button" type="button" id="prevScene">Back</button>
+          <button class="gold-button" type="button" id="nextScene">Continue</button>
+        </div>
+      </aside>
+
+      <section class="dimension-guide" aria-label="Dimension summary">
+        <article>
+          <span>01</span>
+          <h2>1D</h2>
+          <p>Line: forward and backward only.</p>
+        </article>
+        <article>
+          <span>02</span>
+          <h2>2D</h2>
+          <p>Plane: a flat map with length and width.</p>
+        </article>
+        <article>
+          <span>03</span>
+          <h2>3D</h2>
+          <p>Space: height creates bodies and rooms.</p>
+        </article>
+        <article>
+          <span>04</span>
+          <h2>4D</h2>
+          <p>Time: moments become a timeline.</p>
+        </article>
+        <article>
+          <span>05</span>
+          <h2>5D</h2>
+          <p>Possibility: many timelines branch outward.</p>
+        </article>
+      </section>
+    </section>
+  </main>
+
+  <script type="module" src="dimensions.js"></script>
+</body>
+</html>

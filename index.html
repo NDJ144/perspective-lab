@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Obstacles or Opportunities? — Human Eyes vs God's Perspective</title>
+  <meta
+    name="description"
+    content="An interactive Bible reflection. Drag the slider on seven scenes to move from the human view of fear and impossibility to God's higher view of deliverance and purpose."
+  />
+
+  <!-- Fonts: Cinzel (display) + Cormorant Garamond (body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body id="top">
+  <!-- ============================ STICKY NAV ============================ -->
+  <header class="nav" id="nav">
+    <a class="nav__brand" href="#top">
+      Obstacles <span class="nav__brand-or">or</span> Opportunities
+    </a>
+
+    <button
+      class="nav__toggle"
+      id="navToggle"
+      aria-label="Toggle navigation menu"
+      aria-expanded="false"
+      aria-controls="navLinks"
+    >
+      <span></span><span></span><span></span>
+    </button>
+
+    <nav class="nav__links" id="navLinks" aria-label="Scene navigation">
+      <a href="#red-sea">Red Sea</a>
+      <a href="#jericho">Jericho</a>
+      <a href="#david">David &amp; Goliath</a>
+      <a href="#gideon">Gideon's 300</a>
+      <a href="#jordan">The Jordan</a>
+      <a href="#flood">The Flood</a>
+      <a href="#joseph">Joseph</a>
+    </nav>
+  </header>
+
+  <!-- ============================ HERO ============================ -->
+  <section class="hero">
+    <div class="hero__bg" aria-hidden="true"></div>
+    <div class="hero__scrim" aria-hidden="true"></div>
+    <div class="hero__inner">
+      <p class="hero__eyebrow">An Interactive Reflection</p>
+      <h1 class="hero__title">Obstacles<br />or Opportunities?</h1>
+      <p class="hero__subtitle">
+        Seeing With Human Eyes vs Seeing With God's Perspective
+      </p>
+      <p class="hero__lead">
+        The same moment can look like a dead end or a doorway. Drag the slider on
+        each scene to move from what people saw with limited human eyes to what
+        God saw from above.
+      </p>
+      <a class="hero__cta" href="#intro">
+        Begin <span aria-hidden="true">&#8595;</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- ============================ INTRO ============================ -->
+  <section class="intro" id="intro">
+    <div class="intro__inner reveal">
+      <p class="kicker">How to use this</p>
+      <h2 class="intro__title">Humans see obstacles. God sees opportunities.</h2>
+      <p class="intro__text">
+        When we are inside a hard moment, our eyes report danger, delay, and
+        impossibility. But God is never trapped inside the moment with us. He
+        sees the whole story &mdash; the hidden path, the purpose, the future
+        testimony already being written.
+      </p>
+      <p class="intro__hint">
+        <span aria-hidden="true">&#8596;</span>
+        Drag the handle left and right on each image. The
+        <strong>left</strong> is the <em>Human View</em>; the
+        <strong>right</strong> is <em>God's View</em>.
+      </p>
+    </div>
+  </section>
+
+  <!-- ============================ SCENES ============================ -->
+  <main id="scenes">
+
+    <!-- 01 — Red Sea -->
+    <article class="scene reveal" id="red-sea">
+      <header class="scene__head">
+        <span class="scene__num">01</span>
+        <div>
+          <h2 class="scene__title">The Red Sea</h2>
+          <p class="scene__ref">Exodus 14</p>
+        </div>
+      </header>
+
+      <div class="compare" data-start="55">
+        <img class="compare__img compare__img--human" src="assets/red-sea-human.jpg"
+          alt="The Israelites panicking at the edge of the Red Sea as Pharaoh's army closes in." />
+        <img class="compare__img compare__img--god" src="assets/red-sea-god.jpg"
+          alt="The Red Sea split open with a glowing dry path for the people to cross." />
+        <span class="compare__label compare__label--human">Human View</span>
+        <span class="compare__label compare__label--god">God's View</span>
+        <button class="compare__handle" type="button" role="slider"
+          aria-label="Reveal God's view of the Red Sea"
+          aria-valuemin="0" aria-valuemax="100" aria-valuenow="55">
+          <span class="compare__grip" aria-hidden="true"></span>
+        </button>
+      </div>
+
+      <div class="scene__body">
+        <div class="view view--human">
+          <h3>Human View</h3>
+          <p>The Israelites saw the sea blocking them, Pharaoh's army behind them, death, panic, and no escape.</p>
+        </div>
+        <div class="view view--god">
+          <h3>God's View</h3>
+          <p>God saw a road through the sea, deliverance for His people, and the destruction of Egypt's army.</p>
+        </div>
+      </div>
+
+      <p class="scene__lesson">
+        <span class="scene__lesson-tag">Main lesson</span>
+        What looked like a dead end was actually the doorway to freedom.
+      </p>
+    </article>
+
+    <!-- 02 — Jericho -->
+    <article class="scene reveal" id="jericho">
+      <header class="scene__head">
+        <span class="scene__num">02</span>
+        <div>
+          <h2 class="scene__title">Jericho's Walls</h2>
+          <p class="scene__ref">Joshua 6</p>
+        </div>
+      </header>
+
+      <div class="compare" data-start="55">
+        <img class="compare__img compare__img--human" src="assets/jericho-human.jpg"
+          alt="Israelites standing small before the towering, locked walls of Jericho." />
+        <img class="compare__img compare__img--god" src="assets/jericho-god.jpg"
+          alt="The walls of Jericho collapsing as Israel marches in with the Ark." />
+        <span class="compare__label compare__label--human">Human View</span>
+        <span class="compare__label compare__label--god">God's View</span>
+        <button class="compare__handle" type="button" role="slider"
+          aria-label="Reveal God's view of Jericho"
+          aria-valuemin="0" aria-valuemax="100" aria-valuenow="55">
+          <span class="compare__grip" aria-hidden="true"></span>
+        </button>
+      </div>
+
+      <div class="scene__body">
+        <div class="view view--human">
+          <h3>Human View</h3>
+          <p>Israel saw an impossible fortified city, massive walls, locked gates, and no normal way to win.</p>
+        </div>
+        <div class="view view--god">
+          <h3>God's View</h3>
+          <p>God saw the walls already defeated, the city opened, and faith becoming victory.</p>
+        </div>
+      </div>
+
+      <p class="scene__lesson">
+        <span class="scene__lesson-tag">Main lesson</span>
+        The wall was not the end; it was the stage for God's power.
+      </p>
+    </article>
+
+    <!-- 03 — David and Goliath -->
+    <article class="scene reveal" id="david">
+      <header class="scene__head">
+        <span class="scene__num">03</span>
+        <div>
+          <h2 class="scene__title">David &amp; Goliath</h2>
+          <p class="scene__ref">1 Samuel 17</p>
+        </div>
+      </header>
+
+      <div class="compare" data-start="55">
+        <img class="compare__img compare__img--human" src="assets/david-human.jpg"
+          alt="The giant Goliath towering over young David in the valley." />
+        <img class="compare__img compare__img--god" src="assets/david-god.jpg"
+          alt="David standing in calm faith as divine light surrounds him." />
+        <span class="compare__label compare__label--human">Human View</span>
+        <span class="compare__label compare__label--god">God's View</span>
+        <button class="compare__handle" type="button" role="slider"
+          aria-label="Reveal God's view of David and Goliath"
+          aria-valuemin="0" aria-valuemax="100" aria-valuenow="55">
+          <span class="compare__grip" aria-hidden="true"></span>
+        </button>
+      </div>
+
+      <div class="scene__body">
+        <div class="view view--human">
+          <h3>Human View</h3>
+          <p>Israel saw a giant warrior, a young boy, and certain defeat.</p>
+        </div>
+        <div class="view view--god">
+          <h3>God's View</h3>
+          <p>God saw a future king, faith, courage, and victory through someone small.</p>
+        </div>
+      </div>
+
+      <p class="scene__lesson">
+        <span class="scene__lesson-tag">Main lesson</span>
+        People saw size; God saw the heart.
+      </p>
+    </article>
+
+    <!-- 04 — Gideon's 300 -->
+    <article class="scene reveal" id="gideon">
+      <header class="scene__head">
+        <span class="scene__num">04</span>
+        <div>
+          <h2 class="scene__title">Gideon's 300</h2>
+          <p class="scene__ref">Judges 7</p>
+        </div>
+      </header>
+
+      <div class="compare" data-start="55">
+        <img class="compare__img compare__img--human" src="assets/gideon-human.jpg"
+          alt="Gideon's 300 looking down on a vast enemy camp filling the valley." />
+        <img class="compare__img compare__img--god" src="assets/gideon-god.jpg"
+          alt="Gideon's 300 surrounding the enemy camp with blazing torches and trumpets." />
+        <span class="compare__label compare__label--human">Human View</span>
+        <span class="compare__label compare__label--god">God's View</span>
+        <button class="compare__handle" type="button" role="slider"
+          aria-label="Reveal God's view of Gideon's 300"
+          aria-valuemin="0" aria-valuemax="100" aria-valuenow="55">
+          <span class="compare__grip" aria-hidden="true"></span>
+        </button>
+      </div>
+
+      <div class="scene__body">
+        <div class="view view--human">
+          <h3>Human View</h3>
+          <p>Gideon's army looked too small. Three hundred men against a huge enemy army seemed like guaranteed defeat.</p>
+        </div>
+        <div class="view view--god">
+          <h3>God's View</h3>
+          <p>God saw an opportunity to prove that victory came from Him, not human strength.</p>
+        </div>
+      </div>
+
+      <p class="scene__lesson">
+        <span class="scene__lesson-tag">Main lesson</span>
+        God sometimes reduces human strength so His power becomes clear.
+      </p>
+    </article>
+
+    <!-- 05 — Crossing the Jordan -->
+    <article class="scene reveal" id="jordan">
+      <header class="scene__head">
+        <span class="scene__num">05</span>
+        <div>
+          <h2 class="scene__title">Crossing the Jordan</h2>
+          <p class="scene__ref">Joshua 3</p>
+        </div>
+      </header>
+
+      <div class="compare" data-start="55">
+        <img class="compare__img compare__img--human" src="assets/jordan-human.jpg"
+          alt="Israel standing before the flooded, rushing Jordan River." />
+        <img class="compare__img compare__img--god" src="assets/jordan-god.jpg"
+          alt="The Jordan stopped, opening a dry riverbed toward the Promised Land." />
+        <span class="compare__label compare__label--human">Human View</span>
+        <span class="compare__label compare__label--god">God's View</span>
+        <button class="compare__handle" type="button" role="slider"
+          aria-label="Reveal God's view of the Jordan crossing"
+          aria-valuemin="0" aria-valuemax="100" aria-valuenow="55">
+          <span class="compare__grip" aria-hidden="true"></span>
+        </button>
+      </div>
+
+      <div class="scene__body">
+        <div class="view view--human">
+          <h3>Human View</h3>
+          <p>Israel saw a flooded river at harvest time blocking their entrance into the Promised Land.</p>
+        </div>
+        <div class="view view--god">
+          <h3>God's View</h3>
+          <p>God saw the river stop, His people crossing on dry ground, and the beginning of their inheritance.</p>
+        </div>
+      </div>
+
+      <p class="scene__lesson">
+        <span class="scene__lesson-tag">Main lesson</span>
+        The obstacle stood at the border of the promise.
+      </p>
+    </article>
+
+    <!-- 06 — Noah and the Flood -->
+    <article class="scene reveal" id="flood">
+      <header class="scene__head">
+        <span class="scene__num">06</span>
+        <div>
+          <h2 class="scene__title">Noah and the Flood</h2>
+          <p class="scene__ref">Genesis 6&ndash;8</p>
+        </div>
+      </header>
+
+      <div class="compare" data-start="55">
+        <img class="compare__img compare__img--human" src="assets/flood-human.jpg"
+          alt="People mocking Noah as he builds a huge ark on dry land." />
+        <img class="compare__img compare__img--god" src="assets/flood-god.jpg"
+          alt="The ark floating safely above the floodwaters in warm light, a rainbow forming." />
+        <span class="compare__label compare__label--human">Human View</span>
+        <span class="compare__label compare__label--god">God's View</span>
+        <button class="compare__handle" type="button" role="slider"
+          aria-label="Reveal God's view of Noah and the flood"
+          aria-valuemin="0" aria-valuemax="100" aria-valuenow="55">
+          <span class="compare__grip" aria-hidden="true"></span>
+        </button>
+      </div>
+
+      <div class="scene__body">
+        <div class="view view--human">
+          <h3>Human View</h3>
+          <p>People saw Noah building something strange, rain becoming destruction, and judgment covering the earth.</p>
+        </div>
+        <div class="view view--god">
+          <h3>God's View</h3>
+          <p>God saw preservation, a new beginning, and life being carried safely through judgment.</p>
+        </div>
+      </div>
+
+      <p class="scene__lesson">
+        <span class="scene__lesson-tag">Main lesson</span>
+        What looked foolish before the storm became salvation during the storm.
+      </p>
+    </article>
+
+    <!-- 07 — Joseph in Prison -->
+    <article class="scene reveal" id="joseph">
+      <header class="scene__head">
+        <span class="scene__num">07</span>
+        <div>
+          <h2 class="scene__title">Joseph in Prison</h2>
+          <p class="scene__ref">Genesis 39&ndash;41</p>
+        </div>
+      </header>
+
+      <div class="compare" data-start="55">
+        <img class="compare__img compare__img--human" src="assets/joseph-human.jpg"
+          alt="Joseph sitting alone in a dim Egyptian prison cell." />
+        <img class="compare__img compare__img--god" src="assets/joseph-god.jpg"
+          alt="Joseph in royal Egyptian clothing before full grain storehouses, light connecting prison to palace." />
+        <span class="compare__label compare__label--human">Human View</span>
+        <span class="compare__label compare__label--god">God's View</span>
+        <button class="compare__handle" type="button" role="slider"
+          aria-label="Reveal God's view of Joseph in prison"
+          aria-valuemin="0" aria-valuemax="100" aria-valuenow="55">
+          <span class="compare__grip" aria-hidden="true"></span>
+        </button>
+      </div>
+
+      <div class="scene__body">
+        <div class="view view--human">
+          <h3>Human View</h3>
+          <p>Joseph saw betrayal, false accusation, prison, delay, and forgotten dreams.</p>
+        </div>
+        <div class="view view--god">
+          <h3>God's View</h3>
+          <p>God saw preparation, wisdom being formed, and Joseph being positioned to save nations from famine.</p>
+        </div>
+      </div>
+
+      <p class="scene__lesson">
+        <span class="scene__lesson-tag">Main lesson</span>
+        The prison was not the end of Joseph's dream; it was part of the path to the palace.
+      </p>
+    </article>
+
+  </main>
+
+  <!-- ============================ REFLECTION ============================ -->
+  <section class="reflection" id="reflection">
+    <div class="reflection__inner reveal">
+      <p class="kicker">A final reflection</p>
+      <p class="reflection__q">
+        What obstacle in your life might God already see as an opportunity?
+      </p>
+      <p class="reflection__close">
+        Humans see what is blocking them.<br />
+        God sees what He is building through them.
+      </p>
+    </div>
+  </section>
+
+  <!-- ============================ FOOTER ============================ -->
+  <footer class="footer">
+    <p>Obstacles or Opportunities? &mdash; an interactive reflection on seeing with God's perspective.</p>
+    <p class="footer__more">
+      More from Perspective Lab:
+      <a href="worship.html">The Heart of Worship</a>
+      <span aria-hidden="true">&middot;</span>
+      <a href="dimensions.html">Beyond Our World</a>
+    </p>
+    <a href="#top" class="footer__top">Back to top &#8593;</a>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

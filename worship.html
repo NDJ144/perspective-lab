@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>The Heart of Worship — An Interactive Teaching</title>
+  <meta
+    name="description"
+    content="An interactive, projector-ready teaching deck on coming before God: preparation, praise, prayer, and participation. Built for the Perspective Lab."
+  />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="worship.css?v=4" />
+</head>
+
+<body>
+  <a class="skip-link" href="#deckMain">Skip to the teaching</a>
+
+  <div class="deck" id="deck">
+    <!-- ============================ TOP BAR ============================ -->
+    <header class="deck__topbar">
+      <a class="deck__brand" href="index.html">
+        Perspective&nbsp;Lab <span aria-hidden="true">·</span>
+        <span class="deck__brand-sub">The Heart of Worship</span>
+      </a>
+
+      <div class="deck__topbar-actions">
+        <button class="icon-button" type="button" id="overviewBtn"
+          aria-haspopup="dialog" aria-controls="overview" aria-expanded="false"
+          title="Slide overview (M)">
+          <span class="icon-button__glyph" aria-hidden="true">&#9783;</span>
+          <span class="icon-button__label">Overview</span>
+        </button>
+        <button class="icon-button" type="button" id="fullscreenBtn" title="Fullscreen (F)">
+          <span class="icon-button__glyph" aria-hidden="true">&#9974;</span>
+          <span class="icon-button__label">Fullscreen</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- ============================ SLIDES ============================ -->
+    <main class="deck__stage" id="deckMain" aria-roledescription="presentation"
+      aria-label="The Heart of Worship — interactive teaching slides">
+
+      <!-- 00 — COVER -->
+      <section class="slide slide--cover" id="s0" data-viz="cover"
+        style="--img: url('assets/slides/00-cover.jpg')"
+        data-num="•" data-title="The Heart of Worship" aria-label="Title slide: The Heart of Worship" tabindex="-1">
+        <div class="cover-field" aria-hidden="true"></div>
+        <div class="slide__inner cover__inner">
+          <p class="cover__eyebrow">An Interactive Teaching</p>
+          <h1 class="cover__title">The&nbsp;Heart<br />of&nbsp;Worship</h1>
+          <p class="cover__subtitle">Coming Before God</p>
+          <ul class="cover__pillars" aria-label="The four pillars of worship">
+            <li>Preparation</li><li>Praise</li><li>Prayer</li><li>Participation</li>
+          </ul>
+          <div class="cover__one" aria-hidden="true"><span>1</span></div>
+          <p class="cover__one-cap">The number one is God.</p>
+          <p class="cover__hint">
+            Press <kbd>&rarr;</kbd> or <kbd>Space</kbd> to begin &nbsp;·&nbsp;
+            <kbd>&larr;</kbd> back &nbsp;·&nbsp; <kbd>M</kbd> overview &nbsp;·&nbsp; swipe on touch
+          </p>
+        </div>
+      </section>
+
+      <!-- 01 — THE FOUNDATION OF FAITH -->
+      <section class="slide" id="s1" data-viz="foundation"
+        style="--img: url('assets/slides/01-foundation.jpg')"
+        data-num="01" data-title="The Foundation of Faith" aria-label="Slide 1: The Foundation of Faith" tabindex="-1">
+        <div class="slide__inner">
+          <header class="slide__head">
+            <span class="slide__num">01</span>
+            <div>
+              <h2 class="slide__title">The Foundation of Faith</h2>
+              <div class="chips">
+                <span class="chip">John 15 · The Vine</span>
+                <span class="chip">Luke 18:9&ndash;14</span>
+              </div>
+            </div>
+          </header>
+
+          <div class="slide__grid">
+            <ol class="points">
+              <li data-fragment>The most important thing in our life of faith is <strong>God Himself</strong>.</li>
+              <li data-fragment>Above all stands our <strong>relationship with God</strong> &mdash; like a branch joined to the vine.</li>
+              <li data-fragment>Who are we before Him? <strong>Sinners.</strong></li>
+              <li data-fragment>So we come to God with one mindset: <strong>begging for forgiveness</strong>.</li>
+              <li data-fragment>In the past we had <strong>no chairs</strong> &mdash; because we come to God earnestly, not casually.</li>
+              <li data-fragment><em>Luke 18:9&ndash;10</em> &mdash; Mother said of the proud man, &ldquo;That&rsquo;s not even a prayer; he is only telling God what he did.&rdquo;</li>
+              <li data-fragment><em>Luke 18:11&ndash;14</em> &mdash; If a speck of dust were a planet, what would we be? Picture a single atom crying out to God.</li>
+              <li data-fragment>The fundamental truth: <strong>the number 1 is God.</strong></li>
+            </ol>
+
+            <div class="slide__viz" data-interactive>
+              <figure class="viz viz-scale" id="vizScale">
+                <figcaption class="viz__cap">How small are we before God?</figcaption>
+                <div class="scale-readout">
+                  <span class="scale-readout__here" id="scaleHere">An atom</span>
+                  <span class="scale-readout__note" id="scaleNote">&hellip; crying out to the Infinite.</span>
+                </div>
+                <div class="scale-track">
+                  <div class="scale-fill" id="scaleFill"></div>
+                  <div class="scale-thumb" id="scaleThumb" aria-hidden="true"></div>
+                  <span class="scale-god">GOD <b>&infin;</b></span>
+                </div>
+                <label class="scale-label" for="scaleRange">Drag from the smallest thing to the largest&hellip; God is still beyond.</label>
+                <input id="scaleRange" class="scale-range" type="range" min="0" max="5" step="1" value="0"
+                  aria-label="Scale of size from atom to galaxy" />
+                <div class="scale-ticks" aria-hidden="true">
+                  <span>Atom</span><span>Dust</span><span>Human</span><span>Earth</span><span>Sun</span><span>Galaxy</span>
+                </div>
+
+                <div class="prayer-toggle" role="group" aria-label="Two ways to pray (Luke 18)">
+                  <button type="button" class="prayer-btn is-active" data-prayer="pharisee">The Proud Man</button>
+                  <button type="button" class="prayer-btn" data-prayer="tax">The Humble Man</button>
+                </div>
+                <p class="prayer-quote" id="prayerQuote" aria-live="polite">
+                  &ldquo;God, I thank you that I am not like other men&hellip;&rdquo;
+                  <span class="prayer-verdict" id="prayerVerdict">&mdash; that&rsquo;s not even a prayer.</span>
+                </p>
+              </figure>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 02 — IDENTITY AND PRESENCE -->
+      <section class="slide" id="s2" data-viz="identity"
+        style="--img: url('assets/slides/02-identity.jpg')"
+        data-num="02" data-title="Identity and Presence" aria-label="Slide 2: Identity and Presence" tabindex="-1">
+        <div class="slide__inner">
+          <header class="slide__head">
+            <span class="slide__num">02</span>
+            <div>
+              <h2 class="slide__title">Identity and Presence</h2>
+              <div class="chips">
+                <span class="chip">Matt 22:37&ndash;38</span>
+                <span class="chip">1 Peter 2:9</span>
+                <span class="chip">2 Tim 2:3</span>
+              </div>
+            </div>
+          </header>
+
+          <div class="slide__grid">
+            <ol class="points">
+              <li data-fragment>God is our <strong>Parent</strong> &mdash; but He is also our <strong>King</strong> and our <strong>Judge</strong>.</li>
+              <li data-fragment>There is one thing we must <strong>never forget</strong>, or our life of faith will fail.</li>
+              <li data-fragment><em>Matt 22:37&ndash;38</em> &mdash; though this points to the Passover, we are still to love God with all our heart and mind.</li>
+              <li data-fragment>Because we are a <strong>royal family</strong>, we must carry ourselves a certain way <em>(1 Peter 2:9)</em>.</li>
+              <li data-fragment>We are <strong>holy</strong> &mdash; set apart &mdash; and we exist for <strong>praise</strong>.</li>
+              <li data-fragment>The Bible even calls us <strong>soldiers of Christ</strong> <em>(2 Tim 2:3)</em>.</li>
+              <li data-fragment>Beware the misunderstanding: &ldquo;Just come to God as you are.&rdquo;</li>
+            </ol>
+
+            <div class="slide__viz" data-interactive>
+              <figure class="viz viz-identity" id="vizIdentity">
+                <figcaption class="viz__cap">Who is God &mdash; and who are we?</figcaption>
+
+                <div class="facets" role="group" aria-label="Three roles of God">
+                  <button type="button" class="facet is-active" data-facet="parent">
+                    <span class="facet__glyph" aria-hidden="true">&#9829;</span>Parent
+                  </button>
+                  <button type="button" class="facet" data-facet="king">
+                    <span class="facet__glyph" aria-hidden="true">&#9819;</span>King
+                  </button>
+                  <button type="button" class="facet" data-facet="judge">
+                    <span class="facet__glyph" aria-hidden="true">&#9878;</span>Judge
+                  </button>
+                </div>
+                <p class="facet-desc" id="facetDesc" aria-live="polite">
+                  He loves us as a Father &mdash; so we come with warmth and trust.
+                </p>
+
+                <p class="identity-lead">And so we are&hellip;</p>
+                <ul class="identity-chips" aria-label="Our identity in Christ">
+                  <li>Chosen People</li>
+                  <li>Royal Priesthood</li>
+                  <li>Holy Nation</li>
+                  <li>God&rsquo;s Possession</li>
+                  <li class="identity-chips__soldier">Soldier of Christ</li>
+                </ul>
+
+                <div class="myth">
+                  <p class="myth__false"><span>Myth</span> &ldquo;Come to God as you are.&rdquo;</p>
+                  <p class="myth__true"><span>Truth</span> Come <strong>set apart</strong> &mdash; as royalty before the King.</p>
+                </div>
+              </figure>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 03 — MANNERISM AND PREPARATION -->
+      <section class="slide" id="s3" data-viz="prep"
+        style="--img: url('assets/slides/03-preparation.jpg')"
+        data-num="03" data-title="Mannerism and Preparation" aria-label="Slide 3: Mannerism and Preparation" tabindex="-1">
+        <div class="slide__inner">
+          <header class="slide__head">
+            <span class="slide__num">03</span>
+            <div>
+              <h2 class="slide__title">Mannerism &amp; Preparation</h2>
+              <div class="chips"><span class="chip">Exodus 19:14</span></div>
+            </div>
+          </header>
+
+          <div class="slide__grid">
+            <ol class="points">
+              <li data-fragment>The way you <strong>carry yourself</strong> reveals your manner toward God.</li>
+              <li data-fragment><em>Exodus 19:14</em> &mdash; &ldquo;Consecrate them.&rdquo; To be made holy, the people washed their clothes.</li>
+              <li data-fragment>The one thing they could do was <strong>bathe and wash their garments</strong> &mdash; and they did it.</li>
+              <li data-fragment>They came with a deep <strong>sense of reverence</strong> for God.</li>
+              <li data-fragment>You can tell who people are by <strong>what they wear</strong>.</li>
+              <li data-fragment>This is about <strong>the way we come before God</strong>.</li>
+              <li data-fragment><strong>Realization:</strong> preparation matters.</li>
+              <li data-fragment>Mother prepares everything for us; before God, we too should come with pride and care.</li>
+            </ol>
+
+            <div class="slide__viz" data-interactive>
+              <figure class="viz viz-prep" id="vizPrep">
+                <figcaption class="viz__cap">Consecrate &mdash; prepare to come before God</figcaption>
+                <ul class="consecrate" id="consecrateList">
+                  <li><button type="button" class="consecrate__item" data-step="1"><span class="consecrate__box" aria-hidden="true"></span>Bathe &mdash; be clean</button></li>
+                  <li><button type="button" class="consecrate__item" data-step="2"><span class="consecrate__box" aria-hidden="true"></span>Wash your clothes</button></li>
+                  <li><button type="button" class="consecrate__item" data-step="3"><span class="consecrate__box" aria-hidden="true"></span>Set yourself apart</button></li>
+                  <li><button type="button" class="consecrate__item" data-step="4"><span class="consecrate__box" aria-hidden="true"></span>Come with reverence</button></li>
+                </ul>
+                <p class="consecrate__banner" id="consecrateBanner" hidden>Consecrated &mdash; ready to stand before God.</p>
+
+                <div class="phone-off" role="note">
+                  <span class="phone-off__icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+                      <rect x="6.5" y="2.5" width="11" height="19" rx="2.4" />
+                      <line x1="10" y1="18.5" x2="14" y2="18.5" />
+                      <line x1="3.5" y1="3.5" x2="20.5" y2="20.5" stroke="var(--rose)" />
+                    </svg>
+                  </span>
+                  <p><strong>Do NOT use your phone during service.</strong><br />Reverence begins with your full attention.</p>
+                </div>
+              </figure>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 04 — THE FIRE OF WORSHIP -->
+      <section class="slide" id="s4" data-viz="fire"
+        style="--img: url('assets/slides/04-fire.jpg')"
+        data-num="04" data-title="The Fire of Worship" aria-label="Slide 4: The Fire of Worship" tabindex="-1">
+        <div class="slide__inner">
+          <header class="slide__head">
+            <span class="slide__num">04</span>
+            <div>
+              <h2 class="slide__title">The Fire of Worship</h2>
+              <div class="chips"><span class="chip">David &amp; Hezekiah</span><span class="chip">Worship before war</span></div>
+            </div>
+          </header>
+
+          <div class="slide__grid">
+            <ol class="points">
+              <li data-fragment>Bring the <strong>same fire</strong> before God that you bring before your own parents.</li>
+              <li data-fragment>When God&rsquo;s people worship well, <strong>everything goes well</strong>.</li>
+              <li data-fragment>David prepared music before war; Hezekiah also prepared to worship before battle.</li>
+              <li data-fragment>By the very way we worship, you can see that <strong>this is the truth</strong>.</li>
+              <li data-fragment>Worship is the one thing <strong>we can all do well</strong>.</li>
+              <li data-fragment>Four key elements: <strong>Preparation, Praise, Prayer,</strong> and <strong>Participation</strong> in the sermon.</li>
+            </ol>
+
+            <div class="slide__viz" data-interactive>
+              <figure class="viz viz-fire" id="vizFire">
+                <figcaption class="viz__cap">The Four P&rsquo;s of Worship</figcaption>
+                <div class="wheel">
+                  <button type="button" class="wheel__p wheel__p--top is-active" data-p="prep">Preparation</button>
+                  <button type="button" class="wheel__p wheel__p--right" data-p="praise">Praise</button>
+                  <button type="button" class="wheel__p wheel__p--bottom" data-p="pray">Prayer</button>
+                  <button type="button" class="wheel__p wheel__p--left" data-p="part">Participation</button>
+                  <span class="wheel__flame" aria-hidden="true"></span>
+                </div>
+                <p class="wheel__desc" id="wheelDesc" aria-live="polite">
+                  <strong>Preparation</strong> &mdash; come ready in body and heart, like David tuning his harp before the battle.
+                </p>
+              </figure>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 05 — REWARDS AND SITUATIONS -->
+      <section class="slide" id="s5" data-viz="widow"
+        style="--img: url('assets/slides/05-widow.jpg')"
+        data-num="05" data-title="Rewards and Situations" aria-label="Slide 5: Rewards and Situations" tabindex="-1">
+        <div class="slide__inner">
+          <header class="slide__head">
+            <span class="slide__num">05</span>
+            <div>
+              <h2 class="slide__title">Rewards &amp; Situations</h2>
+              <div class="chips"><span class="chip">Mark 12:41&ndash;44</span></div>
+            </div>
+          </header>
+
+          <div class="slide__grid">
+            <ol class="points">
+              <li data-fragment>This is about <strong>worship</strong>.</li>
+              <li data-fragment><em>Mark 12:41&ndash;44</em> &mdash; the widow&rsquo;s two small coins.</li>
+              <li data-fragment>God blesses according to the <strong>situation</strong> we are in &mdash; He considers our circumstances.</li>
+              <li data-fragment>And God rewards <strong>according to what we have done</strong>.</li>
+              <li data-fragment>You can worship God according to your <strong>faith</strong> &mdash; that is the point.</li>
+              <li data-fragment>It is not the clock of service time that matters; that is just habit.</li>
+              <li data-fragment><strong>Realization:</strong> OT worship required a lamb with no defect; in the NT it is by <strong>faith alone</strong> &mdash; God sees what we truly offer.</li>
+            </ol>
+
+            <div class="slide__viz" data-interactive>
+              <figure class="viz viz-widow" id="vizWidow">
+                <figcaption class="viz__cap">Whose offering weighs more?</figcaption>
+                <div class="balance" id="balance">
+                  <div class="balance__beam">
+                    <div class="balance__arm balance__arm--left">
+                      <div class="pan pan--rich"><span class="coin coin--big">&#9679;</span><span class="coin coin--big">&#9679;</span><span class="coin coin--big">&#9679;</span><span class="pan__label">Rich gifts</span></div>
+                    </div>
+                    <div class="balance__arm balance__arm--right">
+                      <div class="pan pan--widow"><span class="coin coin--small">&#9679;</span><span class="coin coin--small">&#9679;</span><span class="pan__label">Widow&rsquo;s mites</span></div>
+                    </div>
+                  </div>
+                  <div class="balance__post" aria-hidden="true"></div>
+                </div>
+                <div class="view-toggle" role="group" aria-label="Two ways of weighing the offering">
+                  <button type="button" class="view-btn is-active" data-view="human">Human accounting</button>
+                  <button type="button" class="view-btn" data-view="god">God&rsquo;s accounting</button>
+                </div>
+                <p class="widow__verdict" id="widowVerdict" aria-live="polite">
+                  By amount, the rich gave far more &mdash; the widow gave the least.
+                </p>
+              </figure>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 06 — CONDITIONS FOR GROWTH -->
+      <section class="slide" id="s6" data-viz="seed"
+        style="--img: url('assets/slides/06-seed.jpg')"
+        data-num="06" data-title="Conditions for Growth" aria-label="Slide 6: Conditions for Growth" tabindex="-1">
+        <div class="slide__inner">
+          <header class="slide__head">
+            <span class="slide__num">06</span>
+            <div>
+              <h2 class="slide__title">Conditions for Growth</h2>
+              <div class="chips"><span class="chip">Matt 26:40&ndash;41</span></div>
+            </div>
+          </header>
+
+          <div class="slide__grid">
+            <ol class="points">
+              <li data-fragment>This is about <strong>prayer</strong>.</li>
+              <li data-fragment>The General Pastor once said: &ldquo;Do you know why you get sleepy in the afternoon service? Because you don&rsquo;t love God enough.&rdquo;</li>
+              <li data-fragment>God&rsquo;s words are true. By making a <strong>warm nest</strong>, the people received the word well.</li>
+              <li data-fragment>Mother said: &ldquo;No matter how great the seed, it can never grow in winter. There must be good conditions for it to grow.&rdquo;</li>
+              <li data-fragment><em>Matt 26:40&ndash;41</em> &mdash; Father called sleeping a temptation. If you are asleep, the word cannot enter &mdash; then how can you obey?</li>
+            </ol>
+
+            <div class="slide__viz" data-interactive>
+              <figure class="viz viz-seed" id="vizSeed">
+                <figcaption class="viz__cap">The same seed &mdash; two conditions</figcaption>
+                <div class="garden" id="garden" data-state="winter">
+                  <div class="garden__sky"><span class="garden__sun" aria-hidden="true"></span><span class="garden__snow" aria-hidden="true"></span></div>
+                  <div class="garden__soil">
+                    <div class="sprout" aria-hidden="true">
+                      <span class="sprout__stem"></span>
+                      <span class="sprout__leaf sprout__leaf--l"></span>
+                      <span class="sprout__leaf sprout__leaf--r"></span>
+                      <span class="sprout__seed"></span>
+                    </div>
+                  </div>
+                </div>
+                <div class="view-toggle" role="group" aria-label="Choose the growing conditions">
+                  <button type="button" class="view-btn is-active" data-cond="winter">Winter / cold heart</button>
+                  <button type="button" class="view-btn" data-cond="warm">Warm nest</button>
+                </div>
+                <p class="seed__verdict" id="seedVerdict" aria-live="polite">
+                  In winter, even the greatest seed lies dormant. The word cannot grow.
+                </p>
+              </figure>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 07 — SPIRITUAL BATTLES IN SERVICE -->
+      <section class="slide" id="s7" data-viz="inversion"
+        style="--img: url('assets/slides/07-battle.jpg')"
+        data-num="07" data-title="Spiritual Battles in Service" aria-label="Slide 7: Spiritual Battles in Service" tabindex="-1">
+        <div class="slide__inner">
+          <header class="slide__head">
+            <span class="slide__num">07</span>
+            <div>
+              <h2 class="slide__title">Spiritual Battles in Service</h2>
+              <div class="chips"><span class="chip">Matt 26:40&ndash;43</span></div>
+            </div>
+          </header>
+
+          <div class="slide__grid">
+            <ol class="points">
+              <li data-fragment>When you are most sleepy, that may be the <strong>very message your flesh needs</strong> &mdash; so pray right then.</li>
+              <li data-fragment><em>Matt 26:40&ndash;43</em> &mdash; sleeping during service is <strong>spiritual</strong>.</li>
+              <li data-fragment>A story: evil spirits said, &ldquo;Let me replace them &mdash; I would worship better.&rdquo; God answered, <strong>&ldquo;No!&rdquo;</strong></li>
+              <li data-fragment>We must believe we are <strong>not worshipping men</strong>.</li>
+              <li data-fragment>The one who <strong>looks up</strong> will look up from hell; the one who <strong>looks down</strong> will look down from heaven.</li>
+            </ol>
+
+            <div class="slide__viz" data-interactive>
+              <figure class="viz viz-inversion" id="vizInversion">
+                <figcaption class="viz__cap">The great inversion</figcaption>
+                <div class="inversion" id="inversion" data-state="humble">
+                  <span class="inversion__zone inversion__zone--heaven">Heaven</span>
+                  <span class="inversion__zone inversion__zone--earth">Worship</span>
+                  <span class="inversion__zone inversion__zone--hell">Hell</span>
+                  <span class="inversion__soul" id="inversionSoul" aria-hidden="true">
+                    <span class="inversion__face">&#128578;</span>
+                    <span class="inversion__gaze" id="inversionGaze">&#8595;</span>
+                  </span>
+                </div>
+                <div class="view-toggle" role="group" aria-label="A humble heart or a proud heart">
+                  <button type="button" class="view-btn is-active" data-pose="humble">Humble (looks down)</button>
+                  <button type="button" class="view-btn" data-pose="proud">Proud (looks up)</button>
+                </div>
+                <p class="inversion__verdict" id="inversionVerdict" aria-live="polite">
+                  Humble yourself now, and you will look <strong>down from heaven</strong>.
+                </p>
+              </figure>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 08 — THE STRENGTH OF PRAISE -->
+      <section class="slide" id="s8" data-viz="praise"
+        style="--img: url('assets/slides/08-praise.jpg')"
+        data-num="08" data-title="The Strength of Praise" aria-label="Slide 8: The Strength of Praise" tabindex="-1">
+        <div class="slide__inner">
+          <header class="slide__head">
+            <span class="slide__num">08</span>
+            <div>
+              <h2 class="slide__title">The Strength of Praise</h2>
+              <div class="chips"><span class="chip">The Psalms of David</span></div>
+            </div>
+          </header>
+
+          <div class="slide__grid">
+            <ol class="points">
+              <li data-fragment>Uphill or downhill, you must &ldquo;walk down&rdquo; &mdash; praise begins by <strong>humbling yourself</strong>.</li>
+              <li data-fragment>A Zion&rsquo;s strength can be measured by <strong>the way it praises God</strong>.</li>
+              <li data-fragment>Don&rsquo;t be concerned about <strong>the ears of men</strong>.</li>
+              <li data-fragment>A member in China said, &ldquo;I have never heard us sing so loudly.&rdquo;</li>
+              <li data-fragment>David was famous for his <strong>psalms</strong>.</li>
+              <li data-fragment>When a family&rsquo;s faith grows, they <strong>sing</strong>; when they stop singing, faith declines.</li>
+              <li data-fragment>Praising God is how we <strong>defeat Satan</strong> &mdash; and every seat will be filled when we worship well.</li>
+            </ol>
+
+            <div class="slide__viz" data-interactive>
+              <figure class="viz viz-praise" id="vizPraise">
+                <figcaption class="viz__cap">Turn up the praise</figcaption>
+                <div class="equalizer" id="equalizer" aria-hidden="true">
+                  <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+                </div>
+                <div class="meters">
+                  <div class="meter"><span class="meter__label">Zion&rsquo;s strength</span><span class="meter__bar"><b id="meterStrength"></b></span></div>
+                  <div class="meter"><span class="meter__label">Satan pushed back</span><span class="meter__bar meter__bar--dark"><b id="meterDark"></b></span></div>
+                </div>
+                <div class="seats" id="seats" aria-label="Seats filling as praise rises"></div>
+                <label class="praise-label" for="praiseRange">Praise volume</label>
+                <input id="praiseRange" class="praise-range" type="range" min="0" max="100" step="1" value="25"
+                  aria-label="Praise volume" />
+                <p class="praise__verdict" id="praiseVerdict" aria-live="polite">A quiet room. Lift your voice &mdash; fill every seat.</p>
+              </figure>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 09 — LEADERSHIP AND AVAILABILITY -->
+      <section class="slide" id="s9" data-viz="shepherd"
+        style="--img: url('assets/slides/09-shepherd.jpg')"
+        data-num="09" data-title="Leadership and Availability" aria-label="Slide 9: Leadership and Availability" tabindex="-1">
+        <div class="slide__inner">
+          <header class="slide__head">
+            <span class="slide__num">09</span>
+            <div>
+              <h2 class="slide__title">Leadership &amp; Availability</h2>
+              <div class="chips"><span class="chip">Romans 12:1</span><span class="chip">Luke 19:10</span></div>
+            </div>
+          </header>
+
+          <div class="slide__grid">
+            <ol class="points">
+              <li data-fragment><em>Romans 12:1</em> &mdash; the OT brought a dead lamb; the NT lamb must be <strong>willing</strong> &mdash; a living sacrifice.</li>
+              <li data-fragment>If someone is troubled, don&rsquo;t push them; <strong>wait until their faith grows</strong>.</li>
+              <li data-fragment>Who do you think a leader is?</li>
+              <li data-fragment>A leader is a <strong>shepherd</strong> &mdash; and without sheep, there is no shepherd.</li>
+              <li data-fragment>A shepherd&rsquo;s main mission: <strong>Seek, Save, and Seal</strong>.</li>
+              <li data-fragment><em>Luke 19:10</em> &mdash; the Son of Man <strong>&ldquo;came&rdquo;</strong> to seek and to save the lost.</li>
+              <li data-fragment>The best ability is <strong>availability</strong>. We may love, yet not be available.</li>
+              <li data-fragment>Use your availability to gain blessings.</li>
+            </ol>
+
+            <div class="slide__viz" data-interactive>
+              <figure class="viz viz-shepherd" id="vizShepherd">
+                <figcaption class="viz__cap">The shepherd&rsquo;s mission</figcaption>
+                <ol class="sss" id="sss">
+                  <li><button type="button" class="sss__step is-active" data-step="0"><b>Seek</b><span>Go after the one lost sheep.</span></button></li>
+                  <li><button type="button" class="sss__step" data-step="1"><b>Save</b><span>Lift it up and carry it home.</span></button></li>
+                  <li><button type="button" class="sss__step" data-step="2"><b>Seal</b><span>Keep it safe within the fold.</span></button></li>
+                </ol>
+                <div class="ability">
+                  <div class="ability__row"><span class="ability__name">Ability</span><span class="ability__track"><b style="width:62%"></b></span></div>
+                  <div class="ability__row ability__row--win"><span class="ability__name">Availability</span><span class="ability__track"><b style="width:100%"></b></span></div>
+                  <p class="ability__note">Availability is the best talent.</p>
+                </div>
+              </figure>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 10 — LOVE AND REALIZATION -->
+      <section class="slide" id="s10" data-viz="love"
+        style="--img: url('assets/slides/10-love.jpg')"
+        data-num="10" data-title="Love and Realization" aria-label="Slide 10: Love and Realization" tabindex="-1">
+        <div class="slide__inner">
+          <header class="slide__head">
+            <span class="slide__num">10</span>
+            <div>
+              <h2 class="slide__title">Love &amp; Realization</h2>
+              <div class="chips"><span class="chip">Luke 7:47</span><span class="chip">John 21:15&ndash;16</span></div>
+            </div>
+          </header>
+
+          <div class="slide__grid">
+            <ol class="points">
+              <li data-fragment>If only <strong>knowledge</strong> remains and love leaves, you become <strong>arrogant</strong>.</li>
+              <li data-fragment><em>Luke 7:47</em> &mdash; the one who has been forgiven much, <strong>loves much</strong>.</li>
+              <li data-fragment><strong>Realization:</strong> the more you realize, the more of God you have.</li>
+              <li data-fragment>You cannot love the members if you do not first <strong>love God</strong>.</li>
+              <li data-fragment>Love is the only thing that can <strong>keep you in Zion</strong>.</li>
+              <li data-fragment>First you worship well; when faith cools, you worship poorly.</li>
+              <li data-fragment><em>John 21:15&ndash;16</em> &mdash; Father did not ask how they kept the commands, but whether they <strong>love</strong> Him.</li>
+            </ol>
+
+            <div class="slide__viz" data-interactive>
+              <figure class="viz viz-love" id="vizLove">
+                <figcaption class="viz__cap">Knowledge needs love</figcaption>
+                <div class="kl-scale" id="klScale" data-state="mid">
+                  <div class="kl-pan kl-pan--knowledge"><span>Knowledge</span></div>
+                  <div class="kl-pan kl-pan--love"><span>Love</span></div>
+                  <div class="kl-beam" aria-hidden="true"></div>
+                </div>
+                <label class="kl-label" for="loveRange">Add love &rarr;</label>
+                <input id="loveRange" class="kl-range" type="range" min="0" max="100" value="20" aria-label="How much love" />
+                <p class="kl-verdict" id="loveVerdict" aria-live="polite">Knowledge without love only puffs up &mdash; arrogance.</p>
+
+                <svg class="faith-curve" id="faithCurve" viewBox="0 0 320 120" role="img" aria-label="Faith over time: high at first, cooling, then re-igniting with love">
+                  <path class="faith-curve__grid" d="M8 100 H312" />
+                  <path class="faith-curve__line" d="M12 30 C 70 24, 96 96, 168 96 S 250 40, 308 22" />
+                  <circle class="faith-curve__dot faith-curve__dot--start" cx="12" cy="30" r="4" />
+                  <circle class="faith-curve__dot faith-curve__dot--low" cx="168" cy="96" r="4" />
+                  <circle class="faith-curve__dot faith-curve__dot--end" cx="308" cy="22" r="4" />
+                  <text class="faith-curve__t" x="12" y="48">First love</text>
+                  <text class="faith-curve__t" x="150" y="114">Cools</text>
+                  <text class="faith-curve__t" x="262" y="16">Re-ignite</text>
+                </svg>
+              </figure>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- DIVIDER — THE SHEPHERD'S HEART -->
+      <section class="slide slide--divider" id="s11" data-viz="divider"
+        style="--img: url('assets/slides/11-divider.jpg')"
+        data-num="&#10022;" data-title="The Shepherd&rsquo;s Heart" aria-label="Section: The Shepherd's Heart" tabindex="-1">
+        <div class="divider-field" aria-hidden="true"></div>
+        <div class="slide__inner divider__inner">
+          <p class="divider__eyebrow">Part Two</p>
+          <h2 class="divider__title">The Shepherd&rsquo;s Heart</h2>
+          <p class="divider__sub">Feeding &middot; Discipline &middot; Worship</p>
+          <svg class="divider__crook" viewBox="0 0 120 160" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round">
+            <path d="M60 150 V60 a22 22 0 0 1 44 0 a12 12 0 0 1 -24 0" />
+            <circle cx="26" cy="132" r="9" /><circle cx="46" cy="138" r="9" /><circle cx="84" cy="140" r="9" />
+          </svg>
+        </div>
+      </section>
+
+      <!-- 11 — FEEDING AND DISCIPLINE -->
+      <section class="slide" id="s12" data-viz="feeding"
+        style="--img: url('assets/slides/12-feeding.jpg')"
+        data-num="11" data-title="Feeding and Discipline" aria-label="Slide 11: Feeding and Discipline" tabindex="-1">
+        <div class="slide__inner">
+          <header class="slide__head">
+            <span class="slide__num">11</span>
+            <div>
+              <h2 class="slide__title">Feeding &amp; Discipline</h2>
+              <div class="chips"><span class="chip">John 21:15&ndash;17</span><span class="chip">Luke 19:10</span><span class="chip">Matt 28:19</span></div>
+            </div>
+          </header>
+
+          <div class="slide__grid">
+            <ol class="points">
+              <li data-fragment>&ldquo;<strong>Feed my lambs</strong>&rdquo; &mdash; the newborn in faith.</li>
+              <li data-fragment>&ldquo;<strong>Take care of my sheep</strong>&rdquo; &mdash; the maturing.</li>
+              <li data-fragment>&ldquo;<strong>Feed my sheep</strong>&rdquo; &mdash; the mature.</li>
+              <li data-fragment>How we feed the lambs: the <strong>50 subjects</strong>, the <strong>Truth book</strong>, the <strong>Sermon book</strong>, and the <strong>videos</strong>.</li>
+              <li data-fragment>Availability again &mdash; <em>Luke 19:10</em>: &ldquo;I came.&rdquo;</li>
+              <li data-fragment>God&rsquo;s children will <strong>follow if they can be fed</strong>.</li>
+              <li data-fragment>If many do not follow, it is because we are <strong>not armed well</strong>.</li>
+              <li data-fragment>Caring for the sheep has a purpose &mdash; <em>Matt 28:19</em>: <strong>make disciples</strong>.</li>
+              <li data-fragment>And that includes <strong>discipline</strong>.</li>
+            </ol>
+
+            <div class="slide__viz" data-interactive>
+              <figure class="viz viz-feeding" id="vizFeeding">
+                <figcaption class="viz__cap">Feed &rarr; mature &rarr; disciple</figcaption>
+                <ol class="ladder">
+                  <li><span class="ladder__icon" aria-hidden="true">&#128004;</span><b>Feed my lambs</b><span>the babies</span></li>
+                  <li><span class="ladder__icon" aria-hidden="true">&#128017;</span><b>Care for my sheep</b><span>maturing</span></li>
+                  <li><span class="ladder__icon" aria-hidden="true">&#128018;</span><b>Feed my sheep</b><span>mature &middot; disciples</span></li>
+                </ol>
+                <p class="kit__lead">The feeding kit</p>
+                <ul class="kit" aria-label="Tools to feed the lambs">
+                  <li><span>A</span>50 Subjects</li>
+                  <li><span>B</span>Truth Book</li>
+                  <li><span>C</span>Sermon Book</li>
+                  <li><span>D</span>Videos</li>
+                </ul>
+              </figure>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 12 — WHEAT AND CHAFF -->
+      <section class="slide" id="s13" data-viz="winnow"
+        style="--img: url('assets/slides/13-wheat.jpg')"
+        data-num="12" data-title="Wheat and Chaff" aria-label="Slide 12: Wheat and Chaff" tabindex="-1">
+        <div class="slide__inner">
+          <header class="slide__head">
+            <span class="slide__num">12</span>
+            <div>
+              <h2 class="slide__title">Wheat &amp; Chaff</h2>
+              <div class="chips"><span class="chip">Matt 3:12</span></div>
+            </div>
+          </header>
+
+          <div class="slide__grid">
+            <ol class="points">
+              <li data-fragment>You learn to tell <strong>wheat from chaff</strong> through discipline.</li>
+              <li data-fragment><em>Matt 3:12</em> &mdash; the chaff is the empty shell around the grain.</li>
+              <li data-fragment>We are all gathered from the world into Zion, where all are disciplined. <strong>Wheat stays; chaff does not.</strong></li>
+              <li data-fragment>Don&rsquo;t rebuke others in something you have <strong>not yet fulfilled yourself</strong>.</li>
+              <li data-fragment>Gandhi: a mother asked him to tell her son to stop eating sugar. He said, &ldquo;Come back in two weeks&rdquo; &mdash; first he had to stop himself.</li>
+              <li data-fragment>Ask: is this <strong>for them</strong>, or am I just <strong>annoyed</strong>? If it harms God&rsquo;s glory, faith, or truth &mdash; then speak.</li>
+            </ol>
+
+            <div class="slide__viz" data-interactive>
+              <figure class="viz viz-winnow" id="vizWinnow">
+                <figcaption class="viz__cap">Winnowing: the wind reveals what is real</figcaption>
+                <div class="winnow" id="winnow">
+                  <div class="winnow__field" id="winnowField" aria-hidden="true"></div>
+                  <div class="winnow__basket"><span>Wheat kept</span></div>
+                </div>
+                <button type="button" class="gold-button winnow__btn" id="winnowBtn">Let the wind blow</button>
+                <div class="motive" aria-label="Before you correct, check your motive">
+                  <p class="motive__lead">Before you correct:</p>
+                  <ol class="motive__list">
+                    <li>Have I fulfilled this myself?</li>
+                    <li>Is it for them &mdash; or am I annoyed?</li>
+                    <li>Does it harm God&rsquo;s glory, faith, or truth?</li>
+                  </ol>
+                </div>
+              </figure>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 13 — THE MEANING OF WORSHIP -->
+      <section class="slide" id="s14" data-viz="worship"
+        style="--img: url('assets/slides/14-worship.jpg')"
+        data-num="13" data-title="The Meaning of Worship" aria-label="Slide 13: The Meaning of Worship" tabindex="-1">
+        <div class="slide__inner">
+          <header class="slide__head">
+            <span class="slide__num">13</span>
+            <div>
+              <h2 class="slide__title">The Meaning of Worship</h2>
+              <div class="chips"><span class="chip">Heb 12:6</span><span class="chip">2 Cor 1:20</span></div>
+            </div>
+          </header>
+
+          <div class="slide__grid">
+            <ol class="points">
+              <li data-fragment>You have to <strong>say something</strong> &mdash; silence is not love.</li>
+              <li data-fragment><em>Heb 12:6</em> &mdash; the Lord <strong>disciplines</strong> the children He loves.</li>
+              <li data-fragment>The worst thing you can hear is, &ldquo;<strong>Do whatever you want.</strong>&rdquo;</li>
+              <li data-fragment>So what is worship? <strong>WOR</strong> (worthy) + <strong>SHIP</strong> (relationship).</li>
+              <li data-fragment>We give honor to the One who is worthy; when we agree, we say <strong>&ldquo;Amen.&rdquo;</strong></li>
+              <li data-fragment><em>2 Cor 1:20</em> &mdash; our &ldquo;Amen&rdquo; gives <strong>glory to God</strong>.</li>
+            </ol>
+
+            <div class="slide__viz" data-interactive>
+              <figure class="viz viz-worship" id="vizWorship">
+                <figcaption class="viz__cap">What &ldquo;worship&rdquo; really means</figcaption>
+                <div class="wordbreak">
+                  <span class="wordbreak__half wordbreak__wor"><b>WOR</b><small>thy</small></span>
+                  <span class="wordbreak__plus" aria-hidden="true">+</span>
+                  <span class="wordbreak__half wordbreak__ship"><small>relation</small><b>SHIP</b></span>
+                </div>
+                <p class="wordbreak__equals" aria-hidden="true">&darr;</p>
+                <p class="wordbreak__result">WORSHIP</p>
+                <p class="wordbreak__gloss">Honor to the One who is <strong>worthy</strong>, lived out in <strong>relationship</strong>.</p>
+                <button type="button" class="amen-btn" id="amenBtn">Say &ldquo;Amen&rdquo; <span class="amen-count" id="amenCount" aria-hidden="true">0</span></button>
+                <p class="amen-note" id="amenNote" aria-live="polite">Every &ldquo;Amen&rdquo; gives glory to God.</p>
+              </figure>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 14 — RECAP & REFLECTION -->
+      <section class="slide slide--recap" id="s15" data-viz="recap"
+        style="--img: url('assets/slides/15-recap.jpg')"
+        data-num="&#10038;" data-title="Recap &amp; Reflection" aria-label="Closing: Recap and Reflection" tabindex="-1">
+        <div class="cover-field" aria-hidden="true"></div>
+        <div class="slide__inner recap__inner">
+          <p class="recap__eyebrow">Hold on to this</p>
+          <h2 class="recap__title">Worthy is our God</h2>
+          <ul class="recap__pillars" aria-label="The four P's of worship">
+            <li><span>P</span>Preparation</li>
+            <li><span>P</span>Praise</li>
+            <li><span>P</span>Prayer</li>
+            <li><span>P</span>Participation</li>
+          </ul>
+          <p class="recap__arc" data-fragment>
+            Foundation &rarr; Identity &rarr; Preparation &rarr; Fire &rarr; Rewards &rarr; Conditions &rarr;
+            Battle &rarr; Praise &rarr; Shepherd &rarr; Love &rarr; <strong>Worthy</strong>.
+          </p>
+          <p class="recap__q" data-fragment>
+            Will I come <strong>prepared</strong>, <strong>praise</strong> with all my strength,
+            <strong>pray</strong> awake, and <strong>participate</strong> with love?
+          </p>
+          <div class="recap__actions" data-fragment>
+            <button type="button" class="gold-button" id="restartBtn">Start again</button>
+            <a class="ghost-button" href="index.html">Back to the Lab</a>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- ============================ CONTROLS ============================ -->
+    <footer class="deck__controls">
+      <button class="nav-arrow" type="button" id="prevBtn" aria-label="Previous (Left arrow)" disabled>
+        <span aria-hidden="true">&larr;</span>
+      </button>
+
+      <div class="deck__progress" aria-hidden="true">
+        <div class="deck__progress-bar" id="progressBar"></div>
+      </div>
+
+      <p class="deck__counter" id="counter" aria-live="polite">1 / 16</p>
+
+      <button class="nav-arrow" type="button" id="nextBtn" aria-label="Next (Right arrow)">
+        <span aria-hidden="true">&rarr;</span>
+      </button>
+    </footer>
+
+    <!-- ============================ OVERVIEW ============================ -->
+    <div class="overview" id="overview" role="dialog" aria-modal="true" aria-label="Slide overview" hidden>
+      <div class="overview__head">
+        <p class="overview__title">All slides</p>
+        <button class="icon-button" type="button" id="overviewClose" aria-label="Close overview">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="overview__grid" id="overviewGrid"><!-- built by JS --></div>
+    </div>
+  </div>
+
+  <script src="worship.js?v=4" defer></script>
+</body>
+</html>
